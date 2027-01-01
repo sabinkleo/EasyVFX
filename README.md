@@ -319,6 +319,11 @@ lune run tests/snapshot.luau snap.json hd                       # or: basic / ad
 python tools/blender_preview.py snap.json out/ pack/textures <Roblox built-in textures converted to png>
 ```
 
+For a read-only check of the committed build's script names, classes and source text, run
+`python3 tools/check_build_sources.py`. It needs only Python's standard library. This check does not
+verify other Roblox properties or replace a full Rojo build. Its unit tests run with
+`python3 -m unittest discover -s tests -p 'test_check_build_sources.py'`.
+
 Tests run under Lune with real Roblox Instances from the reflection database, so a wrong property name or type fails. Engine functions (`Emit`, `Raycast`, GUI events) are mocked. Lighting and the real renderer still need a check in Studio.
 
 ### Releasing
